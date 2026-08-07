@@ -47,7 +47,7 @@ def save_students(students):
                     f"{student['student_id']}|"
                     f"{student['first_name']}|"
                     f"{student['last_name']}|"
-                    f"{student['age']}|"
+                    f"{student['age']}\n"
                 )
                 file.write(line)
 
