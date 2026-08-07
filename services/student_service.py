@@ -1,4 +1,5 @@
 from database.storage import students
+from database.text_storage import save_students
 
 
 def get_student(student_id):
@@ -17,15 +18,17 @@ def add_student(student):
 
     students.append(student)
 
-    return True
+    if save_students(students):
+        return True
+
+    students.pop()
+
+    return False
 
 
 def get_all_students():
 
-    return sorted(
-        students,
-        key=lambda student : student["student_id"]
-    )
+    return sorted(students, key=lambda student: student["student_id"])
 
 
 def count_students():
@@ -57,6 +60,13 @@ def delete_student(student_id):
     if student is None:
         return False
 
+    index = students.index(student)
+
     students.remove(student)
 
-    return True
+    if save_students(students):
+        return True
+
+    students.insert(index, student)
+
+    return False
